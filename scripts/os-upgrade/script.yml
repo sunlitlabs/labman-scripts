@@ -1,5 +1,6 @@
 name: Upgrade the operating system version
-description: A whole new OS release, not the routine package updates: Ubuntu LTS to the next LTS (do-release-upgrade) or Proxmox VE to the next major version (the official checker, new apt sources, dist-upgrade). A dry run only audits: current version, free disk space, held packages, whether an upgrade is offered and, on Proxmox, the running guests. This cannot be undone.
+description: >-
+  A whole new OS release, not the routine package updates: Ubuntu LTS to the next LTS (do-release-upgrade) or Proxmox VE to the next major version (the official checker, new apt sources, dist-upgrade). A dry run only audits: current version, free disk space, held packages, whether an upgrade is offered and, on Proxmox, the running guests. This cannot be undone.
 category: Maintenance
 shell: sh
 sudo: true

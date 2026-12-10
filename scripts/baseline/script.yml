@@ -1,5 +1,6 @@
 name: Baseline host setup
-description: Brings a Debian or Ubuntu machine (including Proxmox) up to the standard baseline: safe updates and the usual tools, unattended upgrades, SSH hardening (key-only logins, no root login), fail2ban, needrestart, AppArmor enforcement, the Prometheus node exporter and conservative sysctl settings. A dry run only reports where the machine stands and what would change.
+description: >-
+  Brings a Debian or Ubuntu machine (including Proxmox) up to the standard baseline: safe updates and the usual tools, unattended upgrades, SSH hardening (key-only logins, no root login), fail2ban, needrestart, AppArmor enforcement, the Prometheus node exporter and conservative sysctl settings. A dry run only reports where the machine stands and what would change.
 category: Setup
 shell: sh
 sudo: true
