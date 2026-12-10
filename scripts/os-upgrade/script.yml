@@ -1,0 +1,26 @@
+name: Upgrade the operating system version
+description: A whole new OS release, not the routine package updates: Ubuntu LTS to the next LTS (do-release-upgrade) or Proxmox VE to the next major version (the official checker, new apt sources, dist-upgrade). A dry run only audits: current version, free disk space, held packages, whether an upgrade is offered and, on Proxmox, the running guests. This cannot be undone.
+category: Maintenance
+shell: sh
+sudo: true
+changes: true
+dry_run: true
+timeout: 7200
+params:
+  CONFIRM:
+    label: Type UPGRADE to allow a real run
+    type: string
+    pattern: '^[A-Za-z]*$'
+    help: A real run does nothing unless this says exactly UPGRADE. A dry run ignores it.
+  REBOOT:
+    label: Reboot afterwards
+    type: bool
+    default: false
+    help: Schedules a reboot one minute after the upgrade, which is what activates the new release. Without it the machine keeps running the old one until you reboot it.
+  MIN_FREE_GB:
+    label: Free space needed on / (GB)
+    type: int
+    default: 5
+    min: 1
+    max: 100
+    help: A real run stops before it starts when there is less free than this.

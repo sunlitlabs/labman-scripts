@@ -84,17 +84,22 @@ User accounts and SSH keys are not scripts: LabMan manages them itself (Admin > 
 
 ## Scripts in this repository
 
-| Script | What it does |
-| --- | --- |
-| `hello` | Connection test: who and where, and whether sudo works |
-| `system-info` | OS, kernel, CPU, memory, disks, addresses |
-| `disk-report` | Filesystem and inode usage and the biggest directories |
-| `check-updates` | Lists available operating system updates |
-| `os-update` | Installs operating system updates (apt, dnf, yum, apk, zypper) and reports whether a reboot is needed |
-| `reboot` | Reboots after a delay, by default only when one is pending |
-| `laravel-update` | Pulls, installs, builds, migrates, caches and restarts the workers of a Laravel app |
-| `docker-compose-update` | Pulls newer images and recreates the changed containers of a Compose project |
-| `docker-prune` | Frees Docker disk space (never touches volumes) |
-| `service-restart` | Restarts a systemd unit and shows its status |
-| `service-status` | Status of a unit, or the failed units |
-| `journal-errors` | Recent error-level lines from the journal |
+These replace the Ansible playbooks that used to run through Semaphore. Which machines a script runs on is chosen in
+LabMan's run form (single servers or whole groups), so no script needs a host limit of its own, and a dry run is
+the old "read" mode.
+
+| Script | What it does | Was |
+| --- | --- | --- |
+| `baseline` | Safe updates and the standard tools, unattended upgrades, SSH hardening (key-only, no root login), fail2ban with a recidive jail, needrestart, AppArmor enforcement, the Prometheus node exporter, sysctl hardening. Dry run = audit. Optional reboot when an update needs it | `bootstrap/baseline.yml` (read, write, write_reboot) |
+| `os-upgrade` | Ubuntu LTS to the next LTS, or Proxmox VE to the next major version. Dry run = audit (version, disk space, held packages, offered upgrade, running guests). A real run needs the word UPGRADE typed in | `maintenance/os_upgrade.yml` |
+| `docker-engine` | Docker Engine and the compose plugin from Docker's repository, the tools Coolify needs, log rotation and live-restore | the `docker_engine` role of `bootstrap/coolify_node.yml` |
+
+Two playbooks became LabMan features instead of scripts:
+
+- **User management** (`users/manage_users.yml`) is **Admin > Machine users**: define an account, its SSH keys and sudo
+  once, say which machines or groups it lives on, preview, then apply.
+- **The SSH check** (`ssh/check.yml`) is the **Check SSH access** button on **Admin > Scripts**.
+
+**Bringing up a new Coolify node** used to be one playbook (`coolify_node.yml`). Now it is three steps, each reviewed
+before it runs: apply the machine users to the new machine, run `baseline` with the reboot option, then run
+`docker-engine`. Then add the server in Coolify.

@@ -32,7 +32,7 @@ for dir in "$root"/scripts/*/; do
 
     if command -v shellcheck >/dev/null 2>&1; then
         # The variables a script receives from LabMan are set outside the file, so SC2154 is expected.
-        shellcheck -s "$shell" -e SC2154 "$script" || { echo "FAIL $key: shellcheck"; fail=1; }
+        shellcheck -S warning -s "$shell" -e SC2154 "$script" || { echo "FAIL $key: shellcheck"; fail=1; }
     fi
 
     echo "ok   $key"

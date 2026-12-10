@@ -1,5 +1,0 @@
-name: System information
-description: Operating system, kernel, CPU, memory, disks, load, uptime and addresses of a machine.
-category: Reports
-shell: sh
-changes: false

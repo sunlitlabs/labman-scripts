@@ -1,0 +1,43 @@
+name: Baseline host setup
+description: Brings a Debian or Ubuntu machine (including Proxmox) up to the standard baseline: safe updates and the usual tools, unattended upgrades, SSH hardening (key-only logins, no root login), fail2ban, needrestart, AppArmor enforcement, the Prometheus node exporter and conservative sysctl settings. A dry run only reports where the machine stands and what would change.
+category: Setup
+shell: sh
+sudo: true
+changes: true
+dry_run: true
+timeout: 3600
+params:
+  REBOOT:
+    label: Reboot afterwards when an update needs it
+    type: bool
+    default: false
+    help: Schedules a reboot one minute after the script finishes, only when /var/run/reboot-required exists. Never do this on a Proxmox node that still carries running guests unless you have moved them.
+  ENABLE_FAIL2BAN:
+    label: Install and configure fail2ban
+    type: bool
+    default: true
+    help: An sshd jail plus a recidive jail (a long ban for repeat offenders). Turning this off leaves an existing fail2ban configuration as it is.
+  IGNORE_IP:
+    label: Never ban these addresses
+    type: string
+    default: 127.0.0.1/8 ::1 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+    pattern: '^[0-9a-fA-F:./ ]+$'
+    help: Space separated. Keep your own network here, or a client that offers several SSH keys can get itself banned.
+  SSH_MAX_AUTH_TRIES:
+    label: SSH authentication attempts per connection
+    type: int
+    default: 3
+    min: 1
+    max: 10
+    help: An SSH agent that offers more keys than this before the right one gets "Too many authentication failures". Add IdentitiesOnly yes and an IdentityFile for the host in your ssh config if that happens.
+  AUTO_REBOOT:
+    label: Let unattended upgrades reboot the machine
+    type: bool
+    default: true
+    help: Only when an update needs it, at the time below. Proxmox nodes never reboot themselves, whatever this says.
+  AUTO_REBOOT_TIME:
+    label: Time of that automatic reboot
+    type: string
+    default: '04:00'
+    pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+    help: Pick a time after your nightly backups.

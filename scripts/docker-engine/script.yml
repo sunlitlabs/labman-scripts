@@ -1,0 +1,25 @@
+name: Install Docker Engine (Coolify node)
+description: Installs Docker Engine and the compose plugin from Docker's own apt repository, with the tools Coolify needs on a remote server, log rotation and live-restore. To bring a brand-new VM up as a Coolify node, run Machine users, then Baseline host setup (with the reboot), then this. A dry run reports what would be installed.
+category: Setup
+shell: sh
+sudo: true
+changes: true
+dry_run: true
+timeout: 1800
+params:
+  MANAGE_DAEMON_JSON:
+    label: Write /etc/docker/daemon.json
+    type: bool
+    default: true
+    help: Log rotation (so container logs cannot fill the disk) and live-restore (containers such as a DNS server keep running while the Docker daemon restarts). Replaces an existing daemon.json.
+  LOG_MAX_SIZE:
+    label: Largest log file per container
+    type: string
+    default: 10m
+    pattern: '^[0-9]+[kmg]$'
+  LOG_MAX_FILE:
+    label: Log files kept per container
+    type: int
+    default: 3
+    min: 1
+    max: 20
