@@ -93,6 +93,8 @@ the old "read" mode.
 | `baseline` | Safe updates and the standard tools, unattended upgrades, SSH hardening (key-only, no root login), fail2ban with a recidive jail, needrestart, AppArmor enforcement, the Prometheus node exporter, sysctl hardening. Dry run = audit. Optional reboot when an update needs it | `bootstrap/baseline.yml` (read, write, write_reboot) |
 | `os-upgrade` | Ubuntu LTS to the next LTS, or Proxmox VE to the next major version. Dry run = audit (version, disk space, held packages, offered upgrade, running guests). A real run needs the word UPGRADE typed in | `maintenance/os_upgrade.yml` |
 | `docker-engine` | Docker Engine and the compose plugin from Docker's repository, the tools Coolify needs, log rotation and live-restore | the `docker_engine` role of `bootstrap/coolify_node.yml` |
+| `proxmox-golden-image` | Builds the cloud-init VM template from the official Ubuntu cloud image on a Proxmox node: checksum-verified, guest agent installed, one account with your SSH key and passwordless sudo. Once per node | `scripts/proxmox/make-golden-image.sh` in jamlab-scripts |
+| `proxmox-clone-vm` | Clones the template into a new VM with its name, VLAN, address, DNS and size set, and starts it | `scripts/proxmox/clone-vm.sh` in jamlab-scripts |
 
 Two playbooks became LabMan features instead of scripts:
 
@@ -100,6 +102,4 @@ Two playbooks became LabMan features instead of scripts:
   once, say which machines or groups it lives on, preview, then apply.
 - **The SSH check** (`ssh/check.yml`) is the **Check SSH access** button on **Admin > Scripts**.
 
-**Bringing up a new Coolify node** used to be one playbook (`coolify_node.yml`). Now it is three steps, each reviewed
-before it runs: apply the machine users to the new machine, run `baseline` with the reboot option, then run
-`docker-engine`. Then add the server in Coolify.
+**Bringing up a new VM** is a chain of reviewed steps: `proxmox-golden-image` (once per node, with LabMan's public key), `proxmox-clone-vm`, add the server in LabMan with the golden image's account as its run user, apply the machine users, run `baseline` with the reboot option, then `docker-engine` for a Coolify node and add it in Coolify. The two Proxmox scripts run on the Proxmox node itself, so add your nodes to LabMan like any other server.

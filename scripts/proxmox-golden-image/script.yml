@@ -1,0 +1,63 @@
+name: Build the Proxmox golden image
+description: >-
+  Builds a cloud-init VM template from the official Ubuntu cloud image on a Proxmox node: downloads and verifies
+  the image, installs the guest agent, and sets up an account that your SSH key can log in to with passwordless sudo.
+  Everything else (users, updates, hardening, Docker) is applied afterwards by the Machine users feature and the
+  baseline and docker-engine scripts. Run it once per node that will host VMs. It does nothing if the template
+  already exists. A dry run reports the choices it would make.
+category: Proxmox
+shell: bash
+sudo: true
+changes: true
+dry_run: true
+timeout: 1800
+params:
+  SSH_PUBLIC_KEY:
+    label: Public key for the account
+    type: string
+    required: true
+    pattern: '^(ssh-|ecdsa-|sk-)[A-Za-z0-9+/=@._ -]+$'
+    help: One public key line. Use LabMan's key from Admin > Scripts, so LabMan can reach every VM cloned from this image.
+  CI_USER:
+    label: Account name
+    type: string
+    default: labman
+    pattern: '^[a-z_][a-z0-9_-]{0,30}$'
+    help: Set this as the run user for the VMs made from the image.
+  TEMPLATE_NAME:
+    label: Template name
+    type: string
+    default: ubuntu-golden
+    pattern: '^[A-Za-z0-9][A-Za-z0-9-]*$'
+  RELEASE:
+    label: Ubuntu release
+    type: choice
+    choices: [noble, jammy]
+    default: noble
+  STORAGE:
+    label: Storage for the disk
+    type: string
+    pattern: '^[A-Za-z0-9][A-Za-z0-9_.-]*$'
+    help: Empty picks local-lvm when it exists, otherwise the first storage that can hold VM disks.
+  BRIDGE:
+    label: Network bridge
+    type: string
+    default: vmbr0
+    pattern: '^[A-Za-z0-9_.-]+$'
+  CORES:
+    label: CPU cores
+    type: int
+    default: 2
+    min: 1
+    max: 64
+  MEMORY:
+    label: Memory (MB)
+    type: int
+    default: 2048
+    min: 512
+    max: 262144
+  DISK_SIZE:
+    label: Disk size
+    type: string
+    default: 20G
+    pattern: '^[0-9]+G$'

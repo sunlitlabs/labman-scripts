@@ -1,0 +1,83 @@
+name: Create a VM from the golden image
+description: >-
+  Clones the golden image template on a Proxmox node into a new VM, with its name, VLAN, network address, size and
+  DNS set through cloud-init, and optionally starts it. Run it on the Proxmox node that holds the template, then add
+  the new machine in LabMan and carry on with Machine users, baseline and (for a Coolify node) docker-engine.
+  A dry run checks the values and the template and creates nothing.
+category: Proxmox
+shell: bash
+sudo: true
+changes: true
+dry_run: true
+timeout: 900
+params:
+  VM_NAME:
+    label: VM name
+    type: string
+    required: true
+    pattern: '^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$'
+    help: Also the hostname. Use the same name when you add the server in LabMan.
+  VLAN:
+    label: VLAN
+    type: int
+    required: true
+    min: 0
+    max: 4094
+    help: 0 means untagged.
+  IP:
+    label: Address (CIDR)
+    type: string
+    default: dhcp
+    pattern: '^(dhcp|[0-9]{1,3}(\.[0-9]{1,3}){3}/[0-9]{1,2})$'
+    help: dhcp, or a static address with its prefix, such as 10.10.20.5/24.
+  GATEWAY:
+    label: Gateway
+    type: string
+    pattern: '^[0-9]{1,3}(\.[0-9]{1,3}){3}$'
+    help: Needed with a static address.
+  DNS:
+    label: DNS server
+    type: string
+    pattern: '^[0-9a-fA-F:.]+$'
+    help: Empty inherits the Proxmox host's. Never point a DNS server's own VM at itself.
+  SEARCH_DOMAIN:
+    label: DNS search domain
+    type: string
+    pattern: '^[A-Za-z0-9.-]+$'
+  TEMPLATE_NAME:
+    label: Template name
+    type: string
+    default: ubuntu-golden
+    pattern: '^[A-Za-z0-9][A-Za-z0-9-]*$'
+  VMID:
+    label: VM ID
+    type: int
+    min: 100
+    max: 999999999
+    help: Empty picks the next free ID in the cluster.
+  BRIDGE:
+    label: Network bridge
+    type: string
+    default: vmbr0
+    pattern: '^[A-Za-z0-9_.-]+$'
+  CORES:
+    label: CPU cores
+    type: int
+    min: 1
+    max: 64
+    help: Empty keeps the template's.
+  MEMORY:
+    label: Memory (MB)
+    type: int
+    min: 512
+    max: 262144
+    help: Empty keeps the template's.
+  DISK_ADD:
+    label: Grow the disk by
+    type: string
+    pattern: '^[0-9]+G$'
+    help: For example 20G. Empty keeps the template's size.
+  START:
+    label: Start it when done
+    type: bool
+    default: true
