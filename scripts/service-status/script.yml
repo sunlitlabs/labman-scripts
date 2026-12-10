@@ -1,0 +1,11 @@
+name: Service status
+description: Shows the status of a systemd unit, or lists the units that have failed. Read-only.
+category: Reports
+shell: sh
+changes: false
+params:
+  UNIT:
+    label: Unit name
+    type: string
+    pattern: '^[A-Za-z0-9][A-Za-z0-9:_.@-]*$'
+    help: Leave empty to list failed units instead.

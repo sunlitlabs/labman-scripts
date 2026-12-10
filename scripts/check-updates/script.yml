@@ -1,0 +1,7 @@
+name: Check for operating system updates
+description: Lists the packages that have updates available, and whether a reboot is pending. Changes nothing (it refreshes the package index only).
+category: Updates
+shell: sh
+sudo: true
+changes: false
+timeout: 300

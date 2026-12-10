@@ -1,0 +1,19 @@
+name: Recent errors in the system log
+description: The most recent error-level lines from the systemd journal. Read-only.
+category: Reports
+shell: sh
+sudo: true
+changes: false
+params:
+  SINCE:
+    label: Since
+    type: string
+    default: 1 hour ago
+    pattern: '^[A-Za-z0-9 :-]{1,40}$'
+    help: Anything journalctl accepts, such as "1 hour ago", "yesterday" or "2025-01-31 08:00".
+  LINES:
+    label: How many lines
+    type: int
+    default: 100
+    min: 1
+    max: 1000

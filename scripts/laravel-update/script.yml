@@ -1,0 +1,33 @@
+name: Update a Laravel app
+description: Pulls the new code of a Laravel app that runs from a git checkout, installs PHP packages, builds the assets, migrates the database, rebuilds the caches and restarts the queue workers.
+category: Apps
+shell: bash
+run_as: APP_USER
+changes: true
+dry_run: true
+timeout: 1800
+params:
+  APP_PATH:
+    label: App directory
+    type: string
+    required: true
+    default: /var/www/example-app
+    pattern: '^/[A-Za-z0-9_./-]+$'
+    help: The git checkout on the machine.
+  APP_USER:
+    label: Run as user
+    type: string
+    required: true
+    default: www-data
+    pattern: '^[a-z_][a-z0-9_-]{0,31}$'
+    help: The user that owns the checkout. The ssh user needs sudo rights to become this user.
+  PHP_BIN:
+    label: PHP command
+    type: string
+    default: php
+    pattern: '^[A-Za-z0-9_./-]+$'
+  BUILD_ASSETS:
+    label: Build the assets
+    type: bool
+    default: true
+    help: Turn this off when public/build is committed or built elsewhere.

@@ -1,0 +1,14 @@
+name: Clean up Docker
+description: Removes stopped containers, dangling images and the build cache (and, if asked, every image nothing uses). A dry run shows the disk usage.
+category: Maintenance
+shell: sh
+sudo: true
+changes: true
+dry_run: true
+timeout: 900
+params:
+  ALL_UNUSED_IMAGES:
+    label: Also remove images no container uses
+    type: bool
+    default: false
+    help: "Stronger: any image without a container is removed, even a tagged one."

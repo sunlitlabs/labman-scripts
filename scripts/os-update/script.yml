@@ -1,0 +1,14 @@
+name: Update the operating system
+description: Installs the available package updates (apt, dnf, yum, apk or zypper) and reports whether a reboot is needed. A dry run only lists what would be installed.
+category: Updates
+shell: sh
+sudo: true
+changes: true
+dry_run: true
+timeout: 1800
+params:
+  AUTOREMOVE:
+    label: Remove packages that are no longer needed
+    type: bool
+    default: false
+    help: Runs the package manager's autoremove step afterwards (apt and dnf).

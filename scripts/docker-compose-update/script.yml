@@ -1,0 +1,26 @@
+name: Update a Docker Compose project
+description: Pulls the newer images of a Compose project and recreates the containers that changed. A dry run shows the project's current containers and images.
+category: Apps
+shell: sh
+sudo: true
+changes: true
+dry_run: true
+timeout: 1800
+params:
+  PROJECT_DIR:
+    label: Project directory
+    type: string
+    required: true
+    default: /opt/example-project
+    pattern: '^/[A-Za-z0-9_./-]+$'
+    help: The directory that holds the compose file.
+  SERVICE:
+    label: Only this service
+    type: string
+    pattern: '^[A-Za-z0-9][A-Za-z0-9_.-]*$'
+    help: Leave empty to update every service in the project.
+  PRUNE_IMAGES:
+    label: Remove old images afterwards
+    type: bool
+    default: false
+    help: Removes dangling images (the previous versions that nothing uses).
